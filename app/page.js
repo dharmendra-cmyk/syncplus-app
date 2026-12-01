@@ -174,4 +174,113 @@ export default function HomePage() {
         >
           <h2 style={{ margin: "0 0 6px", fontSize: "20px", color: "#ffffff" }}>Install or Open SyncPlus</h2>
           <p style={{ margin: "0 0 18px", fontSize: "14px", color: "#94a3b8" }}>
-            Enter your <code style={{ color: "#e2e
+            Enter your <code style={{ color: "#e2e8f0" }}>.myshopify.com</code> store domain to continue.
+          </p>
+          <form onSubmit={handleInstallSubmit}>
+            <label htmlFor="shop-domain" style={{ display: "block", fontSize: "13px", marginBottom: "6px", color: "#e2e8f0" }}>
+              Shopify Store Domain
+            </label>
+            <input
+              id="shop-domain"
+              name="shop"
+              type="text"
+              required
+              placeholder="your-store.myshopify.com"
+              value={shopInput}
+              onChange={(e) => setShopInput(e.target.value)}
+              style={{
+                width: "100%",
+                boxSizing: "border-box",
+                padding: "10px 12px",
+                borderRadius: "8px",
+                border: "1px solid #334155",
+                backgroundColor: "#090d16",
+                color: "#ffffff",
+                fontSize: "14px",
+                marginBottom: "12px",
+              }}
+            />
+            {errorMsg ? (
+              <p role="alert" style={{ color: "#f87171", fontSize: "13px", margin: "0 0 12px" }}>
+                {errorMsg}
+              </p>
+            ) : null}
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              style={{
+                width: "100%",
+                padding: "11px 16px",
+                borderRadius: "8px",
+                border: "none",
+                backgroundColor: "#4f46e5",
+                color: "#ffffff",
+                fontSize: "14px",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              {isSubmitting ? "Redirecting to Shopify..." : "Continue with Shopify"}
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section
+        id="features"
+        style={{
+          maxWidth: "960px",
+          width: "100%",
+          margin: "0 auto",
+          padding: "0 24px 48px",
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+          gap: "16px",
+        }}
+      >
+        <div style={{ backgroundColor: "#111827", border: "1px solid #1f2937", borderRadius: "12px", padding: "18px" }}>
+          <h3 style={{ margin: "0 0 6px", fontSize: "15px", color: "#ffffff" }}>Multi-Location Sync</h3>
+          <p style={{ margin: 0, fontSize: "13px", color: "#94a3b8", lineHeight: 1.5 }}>
+            Coordinate stock quantities across warehouses, retail stores, and fulfillment centers.
+          </p>
+        </div>
+        <div style={{ backgroundColor: "#111827", border: "1px solid #1f2937", borderRadius: "12px", padding: "18px" }}>
+          <h3 style={{ margin: "0 0 6px", fontSize: "15px", color: "#ffffff" }}>Oversell Prevention</h3>
+          <p style={{ margin: 0, fontSize: "13px", color: "#94a3b8", lineHeight: 1.5 }}>
+            Keep inventory aligned in real time to protect store revenue and customer trust.
+          </p>
+        </div>
+        <div style={{ backgroundColor: "#111827", border: "1px solid #1f2937", borderRadius: "12px", padding: "18px" }}>
+          <h3 style={{ margin: "0 0 6px", fontSize: "15px", color: "#ffffff" }}>Shopify Admin Ready</h3>
+          <p style={{ margin: 0, fontSize: "13px", color: "#94a3b8", lineHeight: 1.5 }}>
+            Works inside embedded Shopify sessions and public landing visits alike.
+          </p>
+        </div>
+      </section>
+
+      <footer
+        style={{
+          borderTop: "1px solid #1e293b",
+          padding: "18px 24px",
+          fontSize: "12px",
+          color: "#94a3b8",
+          display: "flex",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: "10px",
+        }}
+      >
+        <span>SyncPlus — Multi-location inventory synchronization app for Shopify.</span>
+        <span>
+          <a href="/privacy" style={{ color: "#cbd5e1", textDecoration: "underline" }}>
+            Privacy Policy
+          </a>
+          {" · "}
+          <a href="mailto:support@ahluwaliastrategic.com" style={{ color: "#cbd5e1", textDecoration: "underline" }}>
+            support@ahluwaliastrategic.com
+          </a>
+        </span>
+      </footer>
+    </main>
+  );
+}
