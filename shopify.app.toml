@@ -1,6 +1,6 @@
 client_id = "76a38658617ae5b726c95c14156ff"
 name = "SyncPlus"
-application_url = "https://syncpluswebapp.vercel.app"
+application_url = "https://syncplus-app.vercel.app"
 embedded = true
 
 [access_scopes]
@@ -9,7 +9,9 @@ optional_scopes = []
 use_legacy_install_flow = false
 
 [auth]
-redirect_urls = []
+redirect_urls = [
+  "https://syncplus-app.vercel.app/api/auth/callback"
+]
 
 [webhooks]
 api_version = "2026-07"
@@ -21,12 +23,3 @@ compliance_topics = [
   "customers/redact",
   "shop/redact"
 ]
-```[cite: 17]
-
-<Steps>
-<Step title="Update and Save">
-1. Replace the contents of your `shopify.app.toml` file with the code above.
-2. Commit or save your changes.
-*Verification:* Your `application_url` points cleanly to your new Vercel domain.
-</Step>
-</Steps>
