@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const CLIENT_ID = "76a38658617ae5b726c95c14156ff";
+const CLIENT_ID = "17771b7b1c608dc391ed19b729889a0e";
 const SCOPES = "read_products,write_products,read_inventory,write_inventory";
 const REDIRECT_URI = "https://syncplus-app.vercel.app/api/auth/callback";
 
