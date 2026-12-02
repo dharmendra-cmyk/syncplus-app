@@ -1,8 +1,6 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
 
-const CLIENT_ID = "17771b7b1c608dc391ed19b729889a0e";
-
 function verifyHmac(searchParams, secret) {
   const hmac = searchParams.get("hmac");
   if (!hmac || !secret) return false;
@@ -32,7 +30,15 @@ export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const shop = searchParams.get("shop");
   const code = searchParams.get("code");
+  const clientId = process.env.SHOPIFY_API_KEY;
   const secret = process.env.SHOPIFY_API_SECRET;
+
+  if (!clientId || !secret) {
+    return NextResponse.json(
+      { error: "Missing SHOPIFY_API_KEY or SHOPIFY_API_SECRET" },
+      { status: 500 }
+    );
+  }
 
   if (!shop || !code) {
     return NextResponse.json(
@@ -42,27 +48,21 @@ export async function GET(request) {
   }
 
   if (!verifyHmac(searchParams, secret)) {
-    return NextResponse.json(
-      { error: "Invalid HMAC signature" },
-      { status: 401 }
-    );
+    return NextResponse.json({ error: "Invalid HMAC signature" }, { status: 401 });
   }
 
   const tokenResponse = await fetch(`https://${shop}/admin/oauth/access_token`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      client_id: CLIENT_ID,
+      client_id: clientId,
       client_secret: secret,
       code,
     }),
   });
 
   if (!tokenResponse.ok) {
-    return NextResponse.json(
-      { error: "Token exchange failed" },
-      { status: 502 }
-    );
+    return NextResponse.json({ error: "Token exchange failed" }, { status: 502 });
   }
 
   const redirectUrl = new URL("https://syncplus-app.vercel.app/");
